@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const { getQuestions, createQuestion, updateQuestion, deleteQuestion } = require('../controllers/questionController');
+const { protect, admin } = require('../middleware/auth');
+
+router.route('/')
+    .get(protect, getQuestions)
+    .post(protect, admin, createQuestion);
+
+router.route('/:id')
+    .put(protect, admin, updateQuestion)
+    .delete(protect, admin, deleteQuestion);
+
+module.exports = router;
